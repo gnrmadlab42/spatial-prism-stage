@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07081c" />
+  <meta name="description" content="Spatial Prism Stage: a free, open-source 3D WebXR spatial lighting and constellation visualizer with a built-in epilepsy-safe limiter." />
+  <title>Spatial Prism Stage · WebXR</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8cff'/%3E%3Cstop offset='1' stop-color='%23a060ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='32,4 58,32 32,60 6,32' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app" aria-label="3D stage"></div>
+
+  <aside id="hud" class="hud" aria-label="Controls">
+    <header class="hud-header">
+      <div class="brand">
+        <h1>Spatial Prism Stage</h1>
+        <span class="badge">WebXR · Epilepsy-Safe</span>
+      </div>
+      <button id="hud-toggle" class="icon-btn" type="button" aria-expanded="true" aria-controls="hud-body" title="Hide controls">×</button>
+    </header>
+
+    <div id="hud-body" class="hud-body">
+      <div class="row">
+        <button id="btn-demo" class="btn" type="button" aria-pressed="false">▶ Demo Audio</button>
+        <button id="btn-mic" class="btn" type="button" aria-pressed="false">🎙 Mic Input</button>
+      </div>
+
+      <label class="field">
+        <span>Palette</span>
+        <select id="palette">
+          <option value="nebula" selected>Nebula Blue-Violet</option>
+          <option value="aurora">Aurora Cyan</option>
+          <option value="indigo">Deep Indigo</option>
+        </select>
+      </label>
+
+      <div class="row between">
+        <span id="limiter-pill" class="pill" title="Calm / Safe Limiter is always on">
+          <span class="dot"></span> Calm / Safe Limiter: ON
+        </span>
+        <button id="btn-orbit" class="btn small" type="button" aria-pressed="false">Auto-Orbit</button>
+      </div>
+
+      <div id="vr-slot" class="vr-slot"></div>
+      <p id="vr-note" class="note"></p>
+      <p id="status" class="status" role="status" aria-live="polite">Press Demo Audio to start the music.</p>
+      <p class="hint">Desktop: drag to orbit, scroll to zoom. VR: press the trigger to change palette.</p>
+    </div>
+  </aside>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

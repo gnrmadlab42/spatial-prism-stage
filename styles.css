@@ -1,0 +1,243 @@
+/* Spatial Prism Stage - HUD styles. Copyright (c) 2026 G&R Mad Lab 42 LLC - MIT License */
+
+:root {
+  --bg: #05061a;
+  --glass: rgba(12, 14, 40, 0.62);
+  --glass-border: rgba(140, 150, 255, 0.28);
+  --text: #e8ecff;
+  --muted: #a9b1e0;
+  --blue: #4f8cff;
+  --violet: #9a6cff;
+  --cyan: #3fd8ff;
+  --ok: #6fe3c4;
+  --radius: 16px;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #12124a 0%, var(--bg) 70%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app, #app canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  width: min(330px, calc(100vw - 28px));
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  z-index: 10;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hud-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  background: linear-gradient(90deg, #8fbcff, #c3a2ff 60%, #7fe6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: #cfd6ff;
+  border: 1px solid rgba(150, 160, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(80, 90, 200, 0.18);
+}
+
+.icon-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+.hud-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 12px;
+}
+.hud.collapsed { width: auto; }
+.hud.collapsed .hud-body { display: none; }
+.hud.collapsed .badge { display: none; }
+
+.row { display: flex; gap: 8px; }
+.row.between { justify-content: space-between; align-items: center; flex-wrap: wrap; }
+
+.btn {
+  flex: 1;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(140, 150, 255, 0.35);
+  background: linear-gradient(180deg, rgba(70, 90, 220, 0.28), rgba(110, 70, 220, 0.22));
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+.btn:hover { border-color: rgba(170, 180, 255, 0.7); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, select:focus-visible, .icon-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, rgba(79, 140, 255, 0.65), rgba(154, 108, 255, 0.6));
+  border-color: rgba(200, 210, 255, 0.85);
+}
+.btn.small { flex: none; min-height: 34px; padding: 6px 12px; font-size: 0.82rem; }
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.field select {
+  flex: 1;
+  max-width: 210px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(140, 150, 255, 0.35);
+  background: rgba(10, 12, 36, 0.85);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #d8fff3;
+  background: rgba(40, 150, 130, 0.22);
+  border: 1px solid rgba(111, 227, 196, 0.45);
+  white-space: nowrap;
+}
+.pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+
+.vr-slot { min-height: 0; }
+.vr-slot:empty { display: none; }
+
+/* Three.js VRButton is positioned fixed by default; place it inside the HUD. */
+.vr-slot #VRButton,
+.vr-slot .vr-button {
+  position: static !important;
+  display: block;
+  width: 100% !important;
+  left: auto !important;
+  bottom: auto !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(170, 180, 255, 0.6) !important;
+  background: linear-gradient(90deg, rgba(79, 140, 255, 0.55), rgba(154, 108, 255, 0.55)) !important;
+  color: #fff !important;
+  font: inherit !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.04em;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
+.note, .status, .hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.status { color: #d6dcff; min-height: 1.1em; }
+.hint { opacity: 0.75; font-size: 0.72rem; }
+
+/* ---------- Banner ---------- */
+.banner {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: min(520px, calc(100vw - 28px));
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(20, 22, 60, 0.9);
+  border: 1px solid rgba(150, 160, 255, 0.4);
+  color: var(--text);
+  font-size: 0.9rem;
+  z-index: 20;
+  box-shadow: var(--shadow);
+}
+.banner.error { border-color: rgba(255, 190, 120, 0.7); }
+
+/* ---------- XR / small screens ---------- */
+body.in-xr .hud { opacity: 0.35; }
+body.in-xr .hud:hover { opacity: 1; }
+
+@media (max-width: 520px) {
+  .hud { padding: 12px; }
+  .brand h1 { font-size: 1rem; }
+  .btn { font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud, .btn { transition: none; }
+}
