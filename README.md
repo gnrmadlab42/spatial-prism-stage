@@ -97,3 +97,10 @@ See [ROADMAP.md](ROADMAP.md) for the 16-day daily micro-feature and release plan
 ## License
 
 [MIT](LICENSE) © 2026 G&R Mad Lab 42 LLC.
+
+## PICO OS 6 Spatial SDK (Android / Kotlin — Track A)
+
+The `android/` module integrates the official **PICO OS 6 Spatial SDK (`com.pico.spatial:bom:6.3.4`)** via Volcengine Maven:
+- `SpatialLaunchActivity` entry point and `SpatialApplication` registering `DefaultWindowContainer` (1600×900 free-resize world-scaled spatial panel) plus a companion `WindowContainer` (`spatial_prism_stage_controls`).
+- `PicoTheme` & `LocalSpatialNavigator` spatial UI composition in `SpatialStageScreen.kt`.
+- Official `pico.spatial.windowcontainer.*` manifest metadata in `AndroidManifest.xml`.
