@@ -3,21 +3,19 @@
 Thumbs.db
 desktop.ini
 
-# Dependencies / build output (none needed, kept for safety)
-node_modules/
-dist/
+# Gradle / Android build output
+.gradle/
 build/
-coverage/
+app/build/
+local.properties
+captures/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
 
 # Logs
 *.log
-npm-debug.log*
-
-# Editors
-.vscode/
-.idea/
-*.swp
-
-# Local env
-.env
-.env.*

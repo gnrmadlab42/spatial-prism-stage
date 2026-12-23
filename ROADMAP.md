@@ -1,5 +1,7 @@
 # Spatial Prism Stage: 16-Day Roadmap
 
+> **v2.0.0-native (Dec 23, 2026):** Spatial Prism Stage is now a **native Kotlin + PICO OS 6 Spatial SDK (BOM 6.3.4)** app; the Gradle project lives at the repository root. The day-by-day goals below stay the plan. File paths written for the earlier browser prototype now map to the native Kotlin sources: audio → `audio/ProceduralSynthEngine.kt`, stars and constellations → `visual/StarfieldModel.kt`, lighting and safety → `visual/StageRenderer.kt`, controls and HUD → `ui/SpatialStageScreen.kt` and `ui/SpatialMixerPanel.kt`. Controller, hand and Stage features will use the PICO Spatial SDK input and Stage APIs.
+
 Daily micro-features and releases for the *Build with AI – PICO Space Program* hackathon. Each day is a small, self-contained change (about 1–2 hours of clean code) with its own release tag. Every feature keeps the **Calm / Safe Limiter ON by default** (max 3 flashes per second, smooth swells, damped red) and stays light enough for PICO Browser and low-RAM phones.
 
 | Day | Version | Feature |
